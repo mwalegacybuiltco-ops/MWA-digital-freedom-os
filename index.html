@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>MWA Digital Freedom OS — Interactive_Pro</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#7c3aed"/>
+<style>
+:root{--bg:#090813;--card:#16142a;--ink:#faf8ff;--muted:#c9c6dc;--accent:#7c3aed;--danger:#ef4444;--ring:#a78bfa}
+*{box-sizing:border-box;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial}
+body{margin:0;background:radial-gradient(1200px 800px at 20% -10%,rgba(124,58,237,.18),transparent),linear-gradient(180deg,#090813,#0f0e1d 40%,#0b0a18);color:var(--ink)}
+header{padding:18px 20px;display:flex;gap:12px;align-items:center;justify-content:space-between;background:rgba(9,8,19,.7);backdrop-filter: blur(8px);position:sticky;top:0;z-index:10;border-bottom:1px solid #27264a}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:40px;height:40px;border-radius:12px;background:conic-gradient(from 210deg,#7c3aed,#a78bfa,#7c3aed);display:grid;place-items:center;font-weight:800}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav button{background:#171533;border:1px solid #2a2852;color:#d9d6ff;padding:9px 12px;border-radius:12px;cursor:pointer}
+nav button.active{background:var(--accent);color:white;border-color:transparent}
+main{max-width:1100px;margin:24px auto;padding:0 16px 90px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.card{grid-column:span 12;background:linear-gradient(180deg,#191737,#14122c);border:1px solid #23214a;border-radius:18px;padding:18px}
+.muted{color:var(--muted);font-size:14px;line-height:1.55}
+textarea,input,select{width:100%;background:#0f0e24;color:var(--ink);border:1px solid #2a2852;border-radius:12px;padding:10px}
+.btn{background:var(--accent);color:white;border:none;border-radius:12px;padding:10px 14px;cursor:pointer}
+.btn.ghost{background:transparent;color:#c9c6dc;border:1px solid #2a2852}.btn.warn{background:var(--danger)}
+table{width:100%;border-collapse:collapse;border:1px solid #2a2852;background:#110f24;border-radius:12px;overflow:hidden}
+th,td{border-bottom:1px solid #262455;padding:10px;text-align:left}
+footer{position:fixed;bottom:0;left:0;right:0;padding:10px 14px;background:rgba(9,8,19,.75);border-top:1px solid #27264a;color:#a9a6d6;font-size:12px;display:flex;justify-content:space-between}
+.kbd{background:#0e0e1d;border:1px solid #2a2a46;border-radius:6px;padding:2px 6px;font-size:12px}
+.section{display:none}.section.active{display:grid}
+.flex{display:flex;gap:10px;flex-wrap:wrap}
+.badge{display:inline-block;background:#1c1939;padding:2px 8px;border-radius:999px;border:1px solid #2e2a60;color:#d9d6ff;font-size:12px}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:8px}
+.day{border:1px solid #2a2852;border-radius:10px;min-height:90px;padding:6px;background:#0f0e24}
+.day h4{margin:0 0 4px;font-size:12px;color:#c9c6dc}
+.event{font-size:12px;background:#1f1b3b;border:1px solid #2a2852;border-radius:8px;padding:4px;margin-top:4px}
+.checkbox{display:flex;align-items:center;gap:8px;margin-top:6px}
+</style></head>
+<body>
+<header>
+  <div class="brand"><div class="logo">OS</div><div><div style="font-weight:800">MWA Digital Freedom OS™</div><div class="muted">Interactive_Pro • Offline • Auto-save</div></div></div>
+  <nav id="tabs" role="tablist">
+    <button data-tab="dashboard" class="active">Dashboard</button>
+    <button data-tab="studio">Content Studio</button>
+    <button data-tab="planner">Planner</button>
+    <button data-tab="utm">UTM</button>
+    <button data-tab="offers">Offers</button>
+    <button data-tab="dfs">DFS Tools</button>
+    <button data-tab="vision">Vision</button>
+    <button data-tab="guide">Instructions</button>
+  </nav>
+</header>
+
+<main>
+  <section id="dashboard" class="grid section active">
+    <div class="card"><h2>Start Here <span class="badge">Pro</span></h2>
+      <p class="muted">Everything from Digital Freedom Suite + MWA Business OS, merged. New buyers must follow the <b>License</b> (no edits, price floor 89 CAD / 50 USD).</p>
+      <div class="flex">
+        <button class="btn" onclick="switchTab('studio')">Open Content Studio</button>
+        <button class="btn ghost" onclick="switchTab('dfs')">Open DFS Tools</button>
+        <button class="btn ghost" onclick="switchTab('utm')">Build UTM</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Content Studio -->
+  <section id="studio" class="grid section">
+    <div class="card">
+      <h2>Content Studio</h2>
+      <div class="flex">
+        <input id="studio_niche" placeholder="Niche"/><input id="studio_offer" placeholder="Offer"/>
+        <input id="studio_pillars" placeholder="Pillars (comma)"/>
+        <select id="studio_platform"><option>Instagram</option><option>TikTok</option><option>YouTube</option><option>Facebook</option><option>LinkedIn</option></select>
+        <select id="studio_count"><option>5</option><option>10</option></select>
+        <button class="btn" onclick="studioGenerate()">Generate Ideas</button>
+      </div>
+      <div id="studio_output" class="muted" style="white-space:pre-wrap;border:1px dashed #343062;border-radius:12px;padding:10px;margin-top:10px"></div>
+      <div class="flex" style="margin-top:10px"><input id="cal_month" type="month"/><button class="btn ghost" onclick="renderCalendar()">Show Calendar</button><button class="btn" onclick="quickAddToCalendar()">Quick Add</button></div>
+      <div id="calendar" class="calendar"></div>
+      <div class="card" style="margin-top:12px"><h3 style="margin:0 0 6px">Hashtag Builder</h3>
+        <div class="flex"><input id="hash_keywords" placeholder="Keywords (comma)"/><select id="hash_platform"><option>Instagram</option><option>TikTok</option><option>YouTube</option><option>Facebook</option><option>LinkedIn</option></select><button class="btn" onclick="buildHashtags()">Build</button><button class="btn ghost" onclick="copyHashtags()">Copy</button></div>
+        <div id="hash_output" class="muted" style="white-space:pre-wrap;border:1px dashed #343062;border-radius:12px;padding:10px;margin-top:10px"></div>
+      </div>
+      <div class="card" style="margin-top:12px"><h3 style="margin:0 0 6px">Post Workflow Checklist</h3>
+        <div class="flex"><button class="btn ghost" onclick="loadChecklistTemplate()">Load Default</button><input id="new_task" placeholder="Add task (Enter)"/></div>
+        <div id="checklist"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Planner -->
+  <section id="planner" class="grid section">
+    <div class="card"><h2>Content Planner</h2>
+      <div style="display:grid;grid-template-columns:9fr 3fr;gap:10px;margin-top:8px"><input id="planText" placeholder="Post idea, theme, or task..."/><button class="btn" onclick="addPlan()">Add</button></div>
+      <table id="planTable" style="margin-top:12px"><thead><tr><th>Done</th><th>Due</th><th>Channel</th><th>Item</th><th>Actions</th></tr></thead><tbody></tbody></table>
+    </div>
+  </section>
+
+  <!-- UTM -->
+  <section id="utm" class="grid section">
+    <div class="card"><h2>UTM Builder</h2>
+      <input id="baseUrl" placeholder="Base URL (https://example.com/page)" style="margin-bottom:8px"/>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">
+        <input id="utm_source" placeholder="source (instagram)"/><input id="utm_medium" placeholder="medium (reel)"/><input id="utm_campaign" placeholder="campaign (launch_q4)"/><input id="utm_content" placeholder="content (video1)"/>
+      </div>
+      <div style="margin-top:10px"><button class="btn" onclick="buildUTM()">Generate Link</button> <button class="btn ghost" onclick="copyUTM()">Copy</button></div>
+      <div id="utmOutput" class="muted" style="word-break:break-all;border:1px dashed #343062;border-radius:12px;padding:10px;margin-top:10px"></div>
+    </div>
+  </section>
+
+  <!-- Offers -->
+  <section id="offers" class="grid section">
+    <div class="card"><h2>Offers & Income Tracker</h2>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+        <input id="offerName" placeholder="Offer name"/><input id="price" type="number" step="0.01" placeholder="Price"/><input id="source" placeholder="Source (IG reel, email, etc.)"/>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px">
+        <input id="date" type="date"/><input id="notes" placeholder="Notes"/><button class="btn" onclick="addSale()">Add</button>
+      </div>
+      <table id="saleTable" style="margin-top:12px"><thead><tr><th>Date</th><th>Offer</th><th>Source</th><th>Price</th><th>Notes</th><th></th></tr></thead><tbody></tbody><tfoot><tr><td colspan="3" style="text-align:right">Total</td><td id="totalCell">$0.00</td><td colspan="2"></td></tr></tfoot></table>
+    </div>
+  </section>
+
+  <!-- DFS Tools (from Digital Freedom Suite) -->
+  <section id="dfs" class="grid section">
+    <div class="card"><h2>Digital Freedom Suite Tools</h2>
+      <div class="card" style="margin-top:0">
+        <h3 style="margin:0 0 6px">Automation Planner</h3>
+        <div class="flex"><input id="auto_task" placeholder="Automation to set up (e.g., IG → email capture)"/><input id="auto_owner" placeholder="Owner"/><input id="auto_due" type="date"/><button class="btn" onclick="addAutomation()">Add</button></div>
+        <table id="autoTable" style="margin-top:10px"><thead><tr><th>Done</th><th>Task</th><th>Owner</th><th>Due</th><th></th></tr></thead><tbody></tbody></table>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 6px">Sales Page Copy Builder</h3>
+        <div class="flex"><input id="sp_offer" placeholder="Offer"/><input id="sp_audience" placeholder="Audience"/><input id="sp_promise" placeholder="Main promise"/></div>
+        <div class="flex" style="margin-top:8px"><input id="sp_proof" placeholder="Proof (result/timeframe)"/><input id="sp_price" placeholder="Price"/></div>
+        <button class="btn" style="margin-top:8px" onclick="buildSalesPage()">Build Copy</button>
+        <div id="sp_output" class="muted" style="white-space:pre-wrap;border:1px dashed #343062;border-radius:12px;padding:10px;margin-top:10px"></div>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 6px">Daily Content Prompts</h3>
+        <div class="flex"><input id="dp_theme" placeholder="Theme (e.g., mindset, tutorial, proof)"/><select id="dp_days"><option>7</option><option>14</option><option>30</option></select><button class="btn" onclick="buildPrompts()">Generate</button></div>
+        <div id="dp_output" class="muted" style="white-space:pre-wrap;border:1px dashed #343062;border-radius:12px;padding:10px;margin-top:10px"></div>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 6px">System Setup Tracker</h3>
+        <div id="sst_list"></div>
+        <div class="flex" style="margin-top:8px"><input id="sst_new" placeholder="Add setup step (Enter)"/></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vision -->
+  <section id="vision" class="grid section">
+    <div class="card"><h2>Vision & Mindset</h2>
+      <textarea id="visionText" rows="10" placeholder="Mission, values, affirmations, non-negotiables..."></textarea>
+      <div style="margin-top:10px"><button class="btn" onclick="saveVision()">Save</button> <span id="visionSaved" class="muted"></span></div>
+    </div>
+  </section>
+
+  <!-- Guide -->
+  <section id="guide" class="grid section">
+    <div class="card"><h2>Instructions, License & Backups</h2>
+      <p class="muted">Read the <a href="LICENSE.txt" target="_blank">LICENSE</a> (no modifications; price floor 89 CAD / 50 USD) and <a href="RESELLER_TERMS.txt" target="_blank">Reseller Terms</a>.
+      <br/>Quickstart & Seller Guides are in the root folder.</p>
+      <div style="border:1px dashed #343062;border-radius:12px;padding:10px;margin-top:8px">
+        <b>Backups</b><br/>
+        <button class="btn" onclick="exportData()">Export JSON</button>
+        <input type="file" id="importFile" accept="application/json" style="margin-top:8px" onchange="importData(event)"/>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div>MWA Digital Freedom OS™ — Interactive_Pro</div><div><span id="status">Ready</span> <button class="btn ghost" onclick="hardReset()">Reset Data</button></div></footer>
+
+<script>
+// Tabs
+const sections=['dashboard','studio','planner','utm','offers','dfs','vision','guide'];
+function switchTab(id){sections.forEach(s=>document.getElementById(s).classList.toggle('active',s===id));
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));
+  localStorage.setItem('mwa.df.activeTab',id); location.hash=id;}
+document.getElementById('tabs').addEventListener('click',e=>{const btn=e.target.closest('button[data-tab]');if(btn) switchTab(btn.dataset.tab);});
+switchTab(location.hash.replace('#','')||localStorage.getItem('mwa.df.activeTab')||'dashboard');
+
+// Planner
+const planTableBody=document.querySelector('#planTable tbody');let plans=JSON.parse(localStorage.getItem('mwa.df.plans')||'[]');
+function renderPlans(){planTableBody.innerHTML='';plans.forEach((p,i)=>{
+  const ch=p.channel||'IG';const row=`<tr>
+  <td><input type="checkbox" ${p.done?'checked':''} onchange="toggleDone(${i})"></td>
+  <td><input type="date" value="${p.due||''}" onchange="updPlan(${i},'due',this.value)"/></td>
+  <td><select onchange="updPlan(${i},'channel',this.value)">${['IG','FB','TT','YT','Email','Blog'].map(c=>`<option ${ch===c?'selected':''}>${c}</option>`).join('')}</select></td>
+  <td><input value="${(p.text||'').replace(/"/g,'&quot;')}" onchange="updPlan(${i},'text',this.value)"/></td>
+  <td><button class="btn warn" onclick="delPlan(${i})">Delete</button></td></tr>`;planTableBody.insertAdjacentHTML('beforeend',row);});
+  localStorage.setItem('mwa.df.plans',JSON.stringify(plans));}
+function addPlan(){const t=document.getElementById('planText').value.trim();if(!t)return;plans.unshift({text:t,due:'',channel:'IG',done:false});document.getElementById('planText').value='';renderPlans();}
+function toggleDone(i){plans[i].done=!plans[i].done;renderPlans();}
+function updPlan(i,k,v){plans[i][k]=v;renderPlans();}
+function delPlan(i){plans.splice(i,1);renderPlans();}
+renderPlans();
+
+// Content Studio
+let studioIdeas=[];
+function studioGenerate(){
+  const niche=(document.getElementById('studio_niche').value||'Digital Marketing').trim();
+  const offer=(document.getElementById('studio_offer').value||'Starter Kit').trim();
+  const pillars=(document.getElementById('studio_pillars').value||'mindset, how-to, proof').split(',').map(s=>s.trim()).filter(Boolean);
+  const platform=document.getElementById('studio_platform').value;
+  const count=parseInt(document.getElementById('studio_count').value,10);
+  const hooks=[
+    `What if ${niche.toLowerCase()} wasn’t another subscription… but a file you could own?`,
+    `The 30‑day ${niche} sprint I wish I had sooner.`,
+    `Before/After: my process for ${offer.toLowerCase()}.`,
+    `If you can spare 20 minutes, you can ship this today.`,
+    `Stop renting your success. Own it with a simple system.`
+  ];
+  const ctas=[`Grab the ${offer} and start today.`,`Save this and start your sprint.`,`Comment “OS” and I’ll DM the checklist.`,`Link in bio to install it.`];
+  studioIdeas=[];
+  for(let i=0;i<count;i++){
+    const pillar=pillars[i%pillars.length]||'how-to';
+    const hook=hooks[i%hooks.length];
+    const caption=`${hook}\n\nPillar: ${pillar}. ${platform} tip: post native, keep copy tight, lead with outcome.\n\nCTA: ${ctas[i%ctas.length]}`;
+    const hashtags=`#${niche.toLowerCase().split(' ').slice(0,3).join('')} #${pillar.replace(/\s+/g,'')} #${platform.toLowerCase()} #content #creator`;
+    studioIdeas.push({title:pillar.charAt(0).toUpperCase()+pillar.slice(1)+' — '+offer, hook, caption, hashtags});
+  }
+  document.getElementById('studio_output').textContent = studioIdeas.map((p,idx)=>`(${idx+1}) ${p.title}\nHook: ${p.hook}\nCaption: ${p.caption}\nHashtags: ${p.hashtags}\n`).join('\n');
+}
+function renderCalendar(){
+  const m=document.getElementById('cal_month').value || new Date().toISOString().slice(0,7);
+  const [y,mo]=m.split('-').map(n=>parseInt(n));
+  const last=new Date(y,mo,0);
+  const wrap=document.getElementById('calendar');wrap.innerHTML='';
+  const cal=JSON.parse(localStorage.getItem('mwa.df.calendar')||'{}');
+  for(let d=1; d<=last.getDate(); d++){
+    const key=`${y}-${String(mo).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const cell=document.createElement('div');cell.className='day';cell.dataset.date=key;
+    const h=document.createElement('h4');h.textContent=String(d);cell.appendChild(h);
+    (cal[key]||[]).forEach(ev=>{const e=document.createElement('div');e.className='event';e.textContent=ev.title+' • '+ev.platform;cell.appendChild(e);});
+    cell.addEventListener('click',()=>{
+      const title=prompt('Post title for '+key, (studioIdeas[0]&&studioIdeas[0].title)||'New Post'); if(!title) return;
+      const platform=prompt('Platform (IG/TT/YT/FB/LI)','IG')||'IG';
+      cal[key]=(cal[key]||[]).concat([{title,platform}]); localStorage.setItem('mwa.df.calendar',JSON.stringify(cal)); renderCalendar();
+    });
+    wrap.appendChild(cell);
+  }
+}
+function quickAddToCalendar(){
+  const m=document.getElementById('cal_month').value || new Date().toISOString().slice(0,7);
+  const [y,mo]=m.split('-').map(n=>parseInt(n));
+  const sel = prompt('Enter day number to add (1–31):','1'); if(!sel) return; const d=parseInt(sel,10); if(isNaN(d)) return;
+  const key=`${y}-${String(mo).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+  const idea=studioIdeas[0]||{title:'Planned Post', platform:'IG'};
+  const cal=JSON.parse(localStorage.getItem('mwa.df.calendar')||'{}'); cal[key]=(cal[key]||[]).concat([{title:idea.title,platform:'IG'}]);
+  localStorage.setItem('mwa.df.calendar',JSON.stringify(cal)); renderCalendar();
+}
+function buildHashtags(){
+  const kw=(document.getElementById('hash_keywords').value||'digital marketing, content, audit').split(',').map(s=>s.trim()).filter(Boolean);
+  const platform=document.getElementById('hash_platform').value.toLowerCase();
+  function norm(s){return '#'+s.toLowerCase().replace(/[^a-z0-9]+/g,'');}
+  const broad=kw.slice(0,3).map(k=>norm(k)).concat(['#growth','#business','#content']);
+  const medium=kw.map(k=>norm(k+'tips')).concat([norm(platform+'strategy'), norm(platform+'growth')]);
+  const niche=kw.map(k=>norm(k+'daily')).concat(kw.map(k=>norm('learn'+k.replace(/\s+/g,''))));
+  const out='Broad (3‑5):\n'+broad.join(' ')+'\n\nMedium (5‑7):\n'+medium.join(' ')+'\n\nNiche (7‑10):\n'+niche.join(' ');
+  document.getElementById('hash_output').textContent=out;
+}
+function copyHashtags(){const t=document.getElementById('hash_output').textContent;if(!t)return;navigator.clipboard.writeText(t);document.getElementById('status').textContent='Hashtags copied';setTimeout(()=>document.getElementById('status').textContent='Ready',1200);}
+function renderChecklist(){
+  const box=document.getElementById('checklist'); box.innerHTML='';
+  const items=JSON.parse(localStorage.getItem('mwa.df.checklist')||'[]');
+  items.forEach((it,i)=>{
+    const row=document.createElement('div');row.className='checkbox';
+    const cb=document.createElement('input');cb.type='checkbox';cb.checked=!!it.done;cb.addEventListener('change',()=>{items[i].done=cb.checked;localStorage.setItem('mwa.df.checklist',JSON.stringify(items)); renderChecklist();});
+    const label=document.createElement('input');label.value=it.text;label.onchange=()=>{items[i].text=label.value;localStorage.setItem('mwa.df.checklist',JSON.stringify(items));};
+    const del=document.createElement('button');del.className='btn warn';del.textContent='Delete';del.onclick=()=>{items.splice(i,1);localStorage.setItem('mwa.df.checklist',JSON.stringify(items)); renderChecklist();};
+    row.appendChild(cb); row.appendChild(label); row.appendChild(del); box.appendChild(row);
+  });
+}
+function loadChecklistTemplate(){
+  const template=[
+    {text:'Outline hook & promise',done:false},
+    {text:'Write caption (benefit first)',done:false},
+    {text:'Add CTA + link',done:false},
+    {text:'Create thumbnail/cover',done:false},
+    {text:'Build hashtags (broad/medium/niche)',done:false},
+    {text:'Schedule on calendar',done:false},
+    {text:'Reply to first 10 comments',done:false}
+  ];
+  localStorage.setItem('mwa.df.checklist',JSON.stringify(template)); renderChecklist();
+}
+document.getElementById('new_task').addEventListener('keydown',e=>{
+  if(e.key==='Enter'){const text=e.target.value.trim(); if(!text) return;
+    const items=JSON.parse(localStorage.getItem('mwa.df.checklist')||'[]'); items.push({text,done:false});
+    localStorage.setItem('mwa.df.checklist',JSON.stringify(items)); e.target.value=''; renderChecklist();
+  }
+});
+renderChecklist();
+
+// UTM
+function buildUTM(){const base=(document.getElementById('baseUrl').value||'').trim();if(!base){document.getElementById('utmOutput').textContent='Enter base URL';return;}
+let urlStr=base;try{new URL(base);}catch(e){urlStr=window.location.origin+'/'+base.replace(/^\//,'');}
+const p=new URL(urlStr,window.location.href);const params=new URLSearchParams(p.search);
+const get=id=>document.getElementById(id).value.trim().toLowerCase().replace(/\s+/g,'_');
+if(get('utm_source'))params.set('utm_source',get('utm_source'));if(get('utm_medium'))params.set('utm_medium',get('utm_medium'));
+if(get('utm_campaign'))params.set('utm_campaign',get('utm_campaign'));if(get('utm_content'))params.set('utm_content',get('utm_content'));
+p.search=params.toString();document.getElementById('utmOutput').textContent=p.toString();localStorage.setItem('mwa.df.lastUtm',p.toString());}
+function copyUTM(){const t=document.getElementById('utmOutput').textContent;if(!t)return;navigator.clipboard.writeText(t);document.getElementById('status').textContent='UTM copied';setTimeout(()=>document.getElementById('status').textContent='Ready',1200);}
+
+// Vision + backups
+const visionEl=document.getElementById('visionText');visionEl.value=localStorage.getItem('mwa.df.vision')||'';
+function saveVision(){localStorage.setItem('mwa.df.vision',visionEl.value);document.getElementById('visionSaved').textContent='Saved ✓';setTimeout(()=>document.getElementById('visionSaved').textContent='',1200);}
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='s'){e.preventDefault();saveVision();}});
+function exportData(){const data={plans:plans,vision:localStorage.getItem('mwa.df.vision')||'',activeTab:localStorage.getItem('mwa.df.activeTab')||'dashboard',lastUtm:localStorage.getItem('mwa.df.lastUtm')||'',calendar:JSON.parse(localStorage.getItem('mwa.df.calendar')||'{}'),checklist:JSON.parse(localStorage.getItem('mwa.df.checklist')||'[]'),sales:JSON.parse(localStorage.getItem('mwa.df.sales')||'[]'),automations:JSON.parse(localStorage.getItem('mwa.df.automations')||'[]'),setup:JSON.parse(localStorage.getItem('mwa.df.setup')||'[]')};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='MWA_DFOS_backup.json';a.click();URL.revokeObjectURL(url);}
+function importData(ev){const file=ev.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const d=JSON.parse(reader.result);plans=d.plans||[];localStorage.setItem('mwa.df.vision',d.vision||'');localStorage.setItem('mwa.df.calendar',JSON.stringify(d.calendar||{}));localStorage.setItem('mwa.df.checklist',JSON.stringify(d.checklist||[]));localStorage.setItem('mwa.df.sales',JSON.stringify(d.sales||[]));localStorage.setItem('mwa.df.automations',JSON.stringify(d.automations||[]));localStorage.setItem('mwa.df.setup',JSON.stringify(d.setup||[]));renderPlans();renderCalendar();renderChecklist();renderSales();renderAutomations();renderSetup();visionEl.value=d.vision||'';document.getElementById('status').textContent='Import complete';setTimeout(()=>document.getElementById('status').textContent='Ready',1200);}catch(e){document.getElementById('status').textContent='Import failed';}};reader.readAsText(file);}
+function hardReset(){if(!confirm('Reset all local data on this device?'))return;['mwa.df.plans','mwa.df.vision','mwa.df.activeTab','mwa.df.lastUtm','mwa.df.calendar','mwa.df.checklist','mwa.df.sales','mwa.df.automations','mwa.df.setup'].forEach(k=>localStorage.removeItem(k));plans=[];renderPlans();renderCalendar();renderChecklist();renderSales();renderAutomations();renderSetup();visionEl.value='';document.getElementById('status').textContent='Data cleared';setTimeout(()=>document.getElementById('status').textContent='Ready',1200);}
+
+// Offers
+const saleBody=document.querySelector('#saleTable tbody');let sales=JSON.parse(localStorage.getItem('mwa.df.sales')||'[]');
+function renderSales(){saleBody.innerHTML='';let total=0;sales.forEach((s,i)=>{total+=Number(s.price||0);saleBody.insertAdjacentHTML('beforeend',`<tr><td>${s.date||''}</td><td>${s.offer||''}</td><td>${s.source||''}</td><td>$${Number(s.price||0).toFixed(2)}</td><td>${s.notes||''}</td><td><button class='btn warn' onclick='delSale(${i})'>Delete</button></td></tr>`);});document.getElementById('totalCell').textContent='$'+total.toFixed(2);localStorage.setItem('mwa.df.sales',JSON.stringify(sales));}
+function addSale(){const row={offer:document.getElementById('offerName').value.trim(),price:Number(document.getElementById('price').value||0),source:document.getElementById('source').value.trim(),date:document.getElementById('date').value,notes:document.getElementById('notes').value.trim()};if(!row.offer){document.getElementById('status').textContent='Add an offer name';return;}sales.unshift(row);['offerName','price','source','date','notes'].forEach(id=>document.getElementById(id).value='');renderSales();}
+function delSale(i){sales.splice(i,1);renderSales();}renderSales();
+
+// DFS: Automation Planner
+const autoBody=document.querySelector('#autoTable tbody');let automations=JSON.parse(localStorage.getItem('mwa.df.automations')||'[]');
+function renderAutomations(){autoBody.innerHTML='';automations.forEach((a,i)=>{autoBody.insertAdjacentHTML('beforeend',`<tr><td><input type='checkbox' ${a.done?'checked':''} onchange='toggleAuto(${i})'></td><td><input value="${(a.task||'').replace(/"/g,'&quot;')}" onchange="updAuto(${i},'task',this.value)"></td><td><input value="${(a.owner||'').replace(/"/g,'&quot;')}" onchange="updAuto(${i},'owner',this.value)"></td><td><input type='date' value="${a.due||''}" onchange="updAuto(${i},'due',this.value)"></td><td><button class='btn warn' onclick='delAuto(${i})'>Delete</button></td></tr>`);});localStorage.setItem('mwa.df.automations',JSON.stringify(automations));}
+function addAutomation(){const row={task:document.getElementById('auto_task').value.trim(),owner:document.getElementById('auto_owner').value.trim(),due:document.getElementById('auto_due').value,done:false};if(!row.task){document.getElementById('status').textContent='Add an automation task';return;}automations.unshift(row);['auto_task','auto_owner','auto_due'].forEach(id=>document.getElementById(id).value='');renderAutomations();}
+function updAuto(i,k,v){automations[i][k]=v;renderAutomations();}
+function delAuto(i){automations.splice(i,1);renderAutomations();}
+function toggleAuto(i){automations[i].done=!automations[i].done;renderAutomations();}
+renderAutomations();
+
+// DFS: Sales Page Copy Builder
+function buildSalesPage(){
+  const offer=(document.getElementById('sp_offer').value||'Your Offer');
+  const audience=(document.getElementById('sp_audience').value||'your audience');
+  const promise=(document.getElementById('sp_promise').value||'get the outcome in less time');
+  const proof=(document.getElementById('sp_proof').value||'clients saw results in 14 days');
+  const price=(document.getElementById('sp_price').value||'89 CAD / 50 USD');
+  const copy = `Headline: What if freedom wasn’t another subscription… but a file you could own?\n\nSubhead: ${offer} for ${audience} — ${promise}.\n\nProof: ${proof}.\n\nWhat you get:\n• Content Studio (ideas, calendar, hashtags, checklist)\n• Planner + UTM Builder + Offer Tracker\n• Works offline. You own the file.\n\nPrice: ${price} (min).\nCTA: Get instant access now.`;
+  document.getElementById('sp_output').textContent = copy;
+}
+
+// DFS: System Setup Tracker
+function renderSetup(){
+  const box=document.getElementById('sst_list'); box.innerHTML='';
+  const items=JSON.parse(localStorage.getItem('mwa.df.setup')||'[]');
+  items.forEach((it,i)=>{
+    const row=document.createElement('div');row.className='checkbox';
+    const cb=document.createElement('input');cb.type='checkbox';cb.checked=!!it.done;cb.onchange=()=>{items[i].done=cb.checked;localStorage.setItem('mwa.df.setup',JSON.stringify(items)); renderSetup();};
+    const input=document.createElement('input');input.value=it.text;input.onchange=()=>{items[i].text=input.value;localStorage.setItem('mwa.df.setup',JSON.stringify(items));};
+    const del=document.createElement('button');del.className='btn warn';del.textContent='Delete';del.onclick=()=>{items.splice(i,1);localStorage.setItem('mwa.df.setup',JSON.stringify(items)); renderSetup();};
+    row.appendChild(cb); row.appendChild(input); row.appendChild(del); box.appendChild(row);
+  });
+}
+document.getElementById('sst_new').addEventListener('keydown',e=>{
+  if(e.key==='Enter'){const text=e.target.value.trim(); if(!text) return;
+    const items=JSON.parse(localStorage.getItem('mwa.df.setup')||'[]'); items.push({text,done:false});
+    localStorage.setItem('mwa.df.setup',JSON.stringify(items)); e.target.value=''; renderSetup();
+  }
+});
+renderSetup();
+</script>
+</body></html>

@@ -1,0 +1,30 @@
+MWA DIGITAL FREEDOM OS™ — RESELLER TERMS ADDENDUM
+Version: 1.0 — © 2025 MWA LegacyBuiltCO.
+
+This Addendum supplements the License. In the event of conflict, the stricter term applies.
+
+1) WHO MAY SELL
+Licensed purchasers in good standing may sell the Software directly to end customers as a digital download.
+
+2) HOW TO SELL
+— You must deliver the unmodified, original ZIP.  
+— Do not extract and repackage.  
+— Do not add or remove files.
+
+3) PRICE FLOOR (MANDATORY)
+You must not sell below 89 CAD or 50 USD. You may set a higher price, but discounts/coupons may not reduce the effective price below the floor.
+
+4) PRESENTATION
+You may use the provided product description, screenshots of the unmodified app, and truthful sales copy. Do not imply sponsorship/endorsement beyond your reseller status.
+
+5) SUPPORT TO BUYERS
+You provide first-line support (download access and basic usage). Technical issues may be escalated to MWA LegacyBuiltCO at the contact in the License.
+
+6) REFUNDS
+Digital products are generally non-refundable once accessed/downloaded. You may adopt a goodwill policy provided it does not imply defects or promise features not included.
+
+7) PROHIBITIONS
+No modification, rebranding, bundling with other software, code injection, or public posting of source files for free access.
+
+8) AUDIT & ENFORCEMENT
+We may request proof of price and delivery practices. Violations may result in license termination and marketplace/payment processor takedowns.

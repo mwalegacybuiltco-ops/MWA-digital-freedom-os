@@ -1,0 +1,39 @@
+MWA DIGITAL FREEDOM OS™ — LICENSE (End User License Agreement)
+Version: 1.0 — © 2025 MWA LegacyBuiltCO. All rights reserved.
+
+IMPORTANT — READ CAREFULLY
+By downloading, opening, or using this product (“Software”), you agree to be bound by this License.
+
+1) LICENSE GRANT
+You are granted a non-exclusive, non-transferable, revocable license to use the Software for your own business and to resell the original ZIP file to end customers as a digital product, subject to this License.
+
+2) NO MODIFICATIONS
+You may not modify, alter, edit, rebrand, unbundle, or create derivative works of the Software or its contents, including but not limited to HTML/CSS/JS, icons, text, and documentation. You must distribute the ZIP exactly as provided.
+
+3) FIXED PRICE FLOOR
+You agree to sell the Software to end customers at a price not lower than:
+— 89 CAD (eighty-nine Canadian dollars), OR
+— 50 USD (fifty United States dollars).
+You may charge more at your discretion. You may not discount below these amounts in any form (including coupons or bundles).
+
+4) REDISTRIBUTION RULES
+(a) You may only redistribute the original ZIP file.  
+(b) Access links must point to the unmodified ZIP.  
+(c) You may not upload the source files publicly for free access (e.g., public GitHub with raw contents).  
+(d) You may not sublicense, rent, or lease rights beyond those stated herein.
+
+5) INTELLECTUAL PROPERTY
+The Software is owned by MWA LegacyBuiltCO. All rights not expressly granted are reserved. Trademarks, brand elements, and artwork remain the property of their respective owners.
+
+6) NO WARRANTY; LIMITATION OF LIABILITY
+THE SOFTWARE IS PROVIDED “AS IS” WITHOUT WARRANTY OF ANY KIND. TO THE MAXIMUM EXTENT PERMITTED BY LAW, MWA LEGACYBUILTCO SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL OR EXEMPLARY DAMAGES, OR LOSS OF PROFITS, DATA, OR BUSINESS, ARISING OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THIS LICENSE.
+
+7) TERMINATION
+This License terminates automatically if you violate any term. Upon termination, you must stop distributing and destroy any copies in your control.
+
+8) GOVERNING LAW
+This License shall be governed by and construed in accordance with the laws of the Province of Alberta and the federal laws of Canada applicable therein. Venue and jurisdiction shall lie exclusively in Alberta, Canada.
+
+CONTACT
+Support: mwalegacybuiltco@gmail.com
+
